@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>About {{ "{:,.0f}".format(result.count) }} people</h1>
+{% if result.count >= 1 %}
+<p class="range">Likely range: <strong>{{ "{:,.0f}".format(result.low) }} to {{ "{:,.0f}".format(result.high) }}</strong></p>
+<p>For about 80% of the {{ config.validation.images }} validation photos, the true count was within
+  {{ "{:.0f}".format(config.relative_error_80 * 100) }}% of the estimate. Photos unlike those can be further out.</p>
+{% else %}
+<p class="range">No crowd was found in this photo.</p>
+{% endif %}
+{% if result.warning %}<p class="error" role="alert">{{ result.warning }}</p>{% endif %}
+<div class="pair">
+  <figure><img src="{{ photo }}" alt="The uploaded photo"><figcaption>Your photo</figcaption></figure>
+  <figure><img src="{{ heatmap }}" alt="Heatmap of estimated crowd density"><figcaption>Estimated density: brighter means more crowded, relative to this photo</figcaption></figure>
+</div>
+<p class="small">Model time: {{ "{:.2f}".format(result.seconds) }} s on CPU</p>
+<p><a class="button" href="{{ url_for('index') }}">Try another photo</a></p>
+{% endblock %}

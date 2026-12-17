@@ -1,0 +1,93 @@
+{
+  "parity": [
+    {
+      "file": "IMG_232.jpg",
+      "true_count": 38,
+      "notebook": 24.13394546508789,
+      "app": 24.13394546508789,
+      "notebook_peak": 0.28257331252098083,
+      "app_peak": 0.28257331252098083,
+      "match": true
+    },
+    {
+      "file": "IMG_14.jpg",
+      "true_count": 378,
+      "notebook": 405.7937927246094,
+      "app": 405.7937927246094,
+      "notebook_peak": 0.4982982575893402,
+      "app_peak": 0.4982982575893402,
+      "match": true
+    },
+    {
+      "file": "IMG_120.jpg",
+      "true_count": 2261,
+      "notebook": 1507.657958984375,
+      "app": 1507.657958984375,
+      "notebook_peak": 4.97766637802124,
+      "app_peak": 4.97766637802124,
+      "match": true
+    }
+  ],
+  "unseen": [
+    {
+      "file": "campus_1.jpg",
+      "description": "Campus road seen from above, first frame",
+      "people": 7,
+      "count": 4.280675411224365,
+      "low": 2.77701198095982,
+      "high": 5.7843388414889105,
+      "warning": "This is below the smallest crowd the model was trained on (33 people), so do not rely on the number."
+    },
+    {
+      "file": "campus_2.jpg",
+      "description": "Same campus road, later frame",
+      "people": 6,
+      "count": 2.729501962661743,
+      "low": 1.770715815660735,
+      "high": 3.6882881096627513,
+      "warning": "This is below the smallest crowd the model was trained on (33 people), so do not rely on the number."
+    },
+    {
+      "file": "indoor.png",
+      "description": "Two people indoors, close to the camera",
+      "people": 2,
+      "count": 2.8453712463378906,
+      "low": 1.845883951079314,
+      "high": 3.8448585415964676,
+      "warning": "This is below the smallest crowd the model was trained on (33 people), so do not rely on the number."
+    }
+  ],
+  "invalid": [
+    {
+      "case": "Text file",
+      "status": 400,
+      "message": "This file is not a readable image. Please upload a JPEG or PNG photo."
+    },
+    {
+      "case": "Text file renamed to .jpg",
+      "status": 400,
+      "message": "This file is not a readable image. Please upload a JPEG or PNG photo."
+    },
+    {
+      "case": "Photo cut off part-way",
+      "status": 400,
+      "message": "This file is not a readable image. Please upload a JPEG or PNG photo."
+    },
+    {
+      "case": "Empty file",
+      "status": 400,
+      "message": "The file is empty. Please choose a JPEG or PNG photo."
+    },
+    {
+      "case": "File over 10 MB",
+      "status": 413,
+      "message": "The file is larger than 10 MB. Please choose a smaller photo."
+    },
+    {
+      "case": "No file chosen",
+      "status": 400,
+      "message": "No file was chosen. Please choose a JPEG or PNG photo."
+    }
+  ],
+  "works_after_invalid": true
+}

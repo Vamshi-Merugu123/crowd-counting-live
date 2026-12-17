@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowd Counting for Venue Safety</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><a href="{{ url_for('index') }}">Crowd Counting for Venue Safety</a> <a class="nav" href="{{ url_for('live') }}">Live video</a></header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <strong>What this is for.</strong> A student prototype that estimates how many people are in a
+    photo of a dense crowd, to support a trained person's judgement. It can be wrong by hundreds of
+    people. Do not use it alone to decide whether a venue is safe. It counts; it does not identify
+    anyone, and photos are not saved.
+  </footer>
+</body>
+</html>

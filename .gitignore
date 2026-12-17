@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+milestone3_export.zip
+# ShanghaiTech photos: the reference numbers are committed, the dataset is not republished
+tests/parity/*.jpg
+tests/parity/*.png

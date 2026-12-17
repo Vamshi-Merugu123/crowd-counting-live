@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Crowd Counting</title>
+  <meta name="description" content="Counts people in live video, in your browser. Nothing is uploaded.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><span>Live Crowd Counting</span></header>
+  <main>
+    <section class="sources" aria-label="Choose what to count">
+      <button id="camera">Start camera</button>
+      <label class="button plain">Open a video or photo<input type="file" id="file" accept="video/*,image/*"></label>
+      <button id="sample" class="plain">Play the sample video</button>
+      <label id="pick" hidden>Camera <select id="devices"></select></label>
+      <button id="pause" class="plain" hidden>Pause</button>
+      <button id="stop" class="plain" hidden>Stop</button>
+    </section>
+    <p id="status" role="status">Loading the models…</p>
+    <p id="alert" role="alert" hidden></p>
+    <div class="layout">
+      <div id="stage"><video id="video" playsinline muted></video><canvas id="overlay"></canvas><p id="empty">The video appears here, with each person or the busiest areas marked.</p></div>
+      <section class="panel" aria-label="Current count">
+        <p class="label">People now</p>
+        <p id="count">–</p>
+        <p id="range">No video yet</p>
+        <p id="method"></p>
+        <label for="limit">Warn me at this many people</label>
+        <input type="number" id="limit" min="1" max="100000" inputmode="numeric" placeholder="No limit set">
+        <label class="check"><input type="checkbox" id="marks" checked> Show markings on the video</label>
+      </section>
+    </div>
+    <section id="history" hidden>
+      <div class="row"><h2>Count over time</h2><p id="peak"></p><button id="save" class="plain">Download readings (CSV)</button></div>
+      <canvas id="chart" role="img" aria-label="Line chart of the number of people over time"></canvas>
+    </section>
+  </main>
+  <footer>
+    <p><strong>What this is for.</strong> A student prototype that supports a trained person's judgement. Counts of large crowds can be wrong by hundreds of people. Do not use it alone to decide whether a place is safe.</p>
+    <p><strong>Privacy.</strong> The video is processed on this device. It is not uploaded or saved. The app counts people and does not recognise anyone.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

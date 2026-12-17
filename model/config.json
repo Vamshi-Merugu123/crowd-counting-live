@@ -1,0 +1,34 @@
+{
+  "architecture": "CSRNet (VGG-16 front end, dilated back end)",
+  "output": "density map, 1/8 of the input size; its sum is the number of people",
+  "image_size": [
+    512,
+    512
+  ],
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "trained_on": "ShanghaiTech Part A",
+  "train_count_range": [
+    33,
+    3139
+  ],
+  "relative_error_80": 0.3512677990771706,
+  "validation": {
+    "images": 45,
+    "mae": 131.60825034247503,
+    "rmse": 251.04380395679073,
+    "baseline_mae": 312.4833986928105,
+    "baseline_rmse": 455.5831035209316
+  },
+  "weights_sha256": "74505b295e9f4c94bfede3e6f96005bb710a45b882d38237d1a88c597dd52b25",
+  "torch_version": "2.15.0+cu132",
+  "exported": "2026-12-16"
+}

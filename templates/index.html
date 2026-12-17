@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Estimate the size of a crowd</h1>
+<p>Upload a photo of a dense crowd. You get an estimated head count, a likely range and a map of where the crowd is thickest.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+  <label for="image">Crowd photo (JPEG or PNG, up to {{ max_mb }} MB)</label>
+  <input type="file" id="image" name="image" accept="image/jpeg,image/png">
+  <img id="preview" alt="Preview of the chosen photo" hidden>
+  <button type="submit">Estimate crowd</button>
+</form>
+<script>
+  const input = document.getElementById("image"), preview = document.getElementById("preview");
+  preview.onerror = () => { preview.hidden = true; };
+  input.addEventListener("change", () => {
+    preview.hidden = !input.files.length;
+    if (input.files.length) preview.src = URL.createObjectURL(input.files[0]);
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,1 @@
+All three photos hold far fewer people than the smallest training crowd (33), so the page warned against relying on each number. The model still gave small numbers rather than inventing a crowd, but it found only about half of the people on the campus road. Dense crowds teach it to look for packed heads, not for separate people walking.
