@@ -23,7 +23,7 @@ python app.py
 
 Use Command Prompt on Windows; PowerShell may block the activate script. On macOS or Linux, activate with `source .venv/bin/activate`. Then open http://127.0.0.1:5000
 
-The photo page is at http://127.0.0.1:5000 and live video is at http://127.0.0.1:5000/live/
+live video is at (https://vamshi-merugu123.github.io/crowd-counting-live/docs/)
 
 ## Live video and the website
 
